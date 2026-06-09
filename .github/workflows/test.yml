@@ -1,0 +1,17 @@
+name: GCD Test
+
+# push と pull request のたびにテストを自動実行する
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # リポジトリの中身を取得
+      - uses: actions/checkout@v4
+
+      # テスト用シェルスクリプトを実行する。
+      # test_gcd.sh がエラー終了(終了ステータス0以外)すると、
+      # このジョブも失敗扱いになり、GitHub 上で失敗が通知される。
+      - name: Run GCD tests
+        run: bash test_gcd.sh
